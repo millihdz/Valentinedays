@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my San Valentín</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+        .container {
+            text-align: center;
+        }
+        #gifContainerImg {
+            width: 60%;
+            height: 60%;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        #siBtn {
+            background-color: #48dd4d;
+            color: white;
+            border: 2px solid #FFC0CB;
+        }
+        #noBtn {
+            background-color: #FF5733;
+            color: white;
+            border: 2px solid #FFC0CB;
+        }
+        #siBtn:hover {
+            background-color: #053a03;
+        }
+        #noBtn:hover {
+            background-color: #641e0d;
+        }
+        .bg-green {
+            background-color: #ffffff; 
+        }
+        #messageContainer {
+            display: none;
+            font-size: 30px;
+            color: #0e0d0d;
+            font-family: 'Times New Roman', Times, serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            text-align: justify;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="gifContainer">
+            <img id="gifContainerImg" src="carta.jpeg" alt="Ositos Iniciales">
+        </div>
+
+        <!-- Contenedores de GIFs Felices -->
+        <div id="happyGifContainer" style="display: none;">
+            <img src="snooc.jpeg" alt="Ositos Felices" style="width: 100%;">
+        </div>
+        <div id="happyGifContainer2" style="display: none;">
+            <img src="snooc.jpeg" alt="Ositos Felices" style="width: 100%;">
+        </div>
+        <div id="happyGifContainer3" style="display: none;">
+            <img src="snooc.jpeg" alt="Ositos Felices" style="width: 100%;">
+        </div>
+        <div id="happyGifContainer4" style="display: none;">
+            <img src="snooc.jpeg" alt="Ositos Felices" style="width: 100%;">
+        </div>
+
+        <!-- Contenedores de GIFs Tristes -->
+        <div id="sadGifContainer" style="display: none;">
+            <img src="snoopt.jpeg" alt="Osito Triste" style="width: 80%;">
+        </div>
+        <div id="sadGifContainer1" style="display: none;">
+            <img src="snt.jpeg" alt="Osito Triste" style="width: 80%;">
+        </div>
+        <div id="sadGifContainer2" style="display: none;">
+            <img src="snot.jpeg" alt="Osito Triste" style="width: 80%;">
+        </div>
+
+        <h1 id="question">¿Will you be my San Valentín?</h1>
+        
+        <div id="messageContainer"></div>
+
+        <div id="buttons">
+            <button id="siBtn">Sí</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        let noButtonState = 0;
+
+        document.getElementById('siBtn').addEventListener('click', function() {
+            // Ocultar todo lo demás
+            document.getElementById('sadGifContainer').style.display = 'none';
+            document.getElementById('sadGifContainer1').style.display = 'none';
+            document.getElementById('sadGifContainer2').style.display = 'none';
+            document.getElementById('gifContainer').style.display = 'none';
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('siBtn').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+
+            // Mostrar mensaje y primer gif feliz
+            document.body.classList.add('bg-green');
+            document.getElementById('happyGifContainer').style.display = 'block';
+            document.getElementById('messageContainer').style.display = 'block';
+            document.getElementById('messageContainer').innerHTML = 'Gracias por aceptar ser mi San Valentin, ojala siempre quieras serlo, te amo muchisimo mi muñequita preciosa, nunca de los nuncas dudes del amor que te tengo, quiero todas las cosas lindas contigo, empezando por casarnos y tener una linda familia, ojala que todas nuestras metas se nos cumplan, tu amor es lo mas bonito en mi vida, no me imagino sin el, así que haré todo lo posible por no perderlo, siempre te pedire perdon por las cosas malas que pasas conmigo, pero como ya lo habia dicho antes, por favor eligeme, elige quedarte conmigo a pesar de todo, de verdad que no veo mi vida sin ti, mujer.';
+
+            // Secuencia de GIFs
+            setTimeout(() => {
+                document.getElementById('happyGifContainer').style.display = 'none';
+                document.getElementById('happyGifContainer2').style.display = 'block';
+            }, 1000);
+            setTimeout(() => {
+                document.getElementById('happyGifContainer2').style.display = 'none';
+                document.getElementById('happyGifContainer3').style.display = 'block';
+            }, 2000);
+            setTimeout(() => {
+                document.getElementById('happyGifContainer3').style.display = 'none';
+                document.getElementById('happyGifContainer4').style.display = 'block';
+            }, 3000);
+        });
+
+        document.getElementById('noBtn').addEventListener('click', function() {
+            const siBtn = document.getElementById('siBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            switch (noButtonState) {
+                case 0:
+                    document.getElementById('gifContainer').style.display = 'none';
+                    document.getElementById('sadGifContainer').style.display = 'block';
+                    noBtn.innerHTML = '¿Estás segura?';
+                    siBtn.style.fontSize = '40px';
+                    siBtn.style.padding = '20px 40px';
+                    break;
+                case 1:
+                    noBtn.innerHTML = '¡¿De verdad estás segura?!';
+                    document.getElementById('sadGifContainer').style.display = 'none';
+                    document.getElementById('sadGifContainer2').style.display = 'block';
+                    siBtn.style.fontSize = '50px';
+                    siBtn.style.padding = '30px 50px';
+                    break;
+                case 2:
+                    noBtn.innerHTML = '¿De verdad?';
+                    document.getElementById('sadGifContainer2').style.display = 'none';
+                    document.getElementById('sadGifContainer1').style.display = 'block';
+                    siBtn.style.fontSize = '60px';
+                    siBtn.style.padding = '40px 60px';
+                    break;
+                case 3:
+                    noBtn.innerHTML = '¿💔?';
+                    siBtn.style.fontSize = '70px';
+                    siBtn.style.padding = '50px 70px';
+                    break;
+                case 4:
+                    noBtn.innerHTML = 'Ya di que sí, por favor';
+                    siBtn.style.fontSize = '80px';
+                    siBtn.style.padding = '60px 80px';
+                    break;
+                case 5:
+                    noBtn.innerHTML = 'Amoooor, di que sí';
+                    siBtn.style.fontSize = '90px';
+                    siBtn.style.padding = '70px 90px';
+                    break;
+                case 6:
+                    noBtn.innerHTML = 'Si dices que no estaré muy triste :(';
+                    siBtn.style.fontSize = '100px';
+                    break;
+                case 7:
+                    noBtn.innerHTML = 'Okey, estaré muy triste';
+                    siBtn.style.fontSize = '120px';
+                    siBtn.style.padding = '90px 120px';
+                    break;
+                case 8:
+                    noBtn.innerHTML = 'Estaré muy muy muy triste';
+                    siBtn.style.fontSize = '140px';
+                    siBtn.style.padding = '100px 140px';
+                    break;
+                case 9:
+                    noBtn.innerHTML = 'Estaré muy muy muy muy triste';
+                    siBtn.style.fontSize = '160px';
+                    siBtn.style.padding = '110px 160px';
+                    break;
+                case 10:
+                    noBtn.innerHTML = 'Bueno, ya dejaré de preguntar...';
+                    siBtn.style.fontSize = '180px';
+                    siBtn.style.padding = '120px 180px';
+                    break;
+                case 11:
+                    noBtn.innerHTML = 'Es broma, POR FAVOR DI QUE SÍ';
+                    siBtn.style.fontSize = '200px';
+                    siBtn.style.padding = '130px 200px';
+                    break;
+                case 12:
+                    noBtn.innerHTML = 'Okey, estaré muy muy muy muy muy triste';
+                    siBtn.style.fontSize = '220px';
+                    siBtn.style.padding = '140px 220px';
+                    break;
+                case 13:
+                    noBtn.innerHTML = 'Estás rompiendo mi corazón :(';
+                    siBtn.style.fontSize = '240px';
+                    siBtn.style.padding = '150px 240px';
+                    break;
+                case 14:
+                    noBtn.innerHTML = 'NO... ya di que sí';
+                    siBtn.style.fontSize = '260px';
+                    siBtn.style.padding = '160px 260px';
+                    break;
+                case 15:
+                    noBtn.innerHTML = 'Muñequita di que sí';
+                    siBtn.style.fontSize = '280px';
+                    siBtn.style.padding = '170px 280px';
+                    break;
+                case 16:
+                    noBtn.innerHTML = 'por favooooooor';
+                    document.getElementById('sadGifContainer1').style.display = 'none';
+                    document.getElementById('gifContainer').style.display = 'block';
+                    noButtonState = -1; 
+                    break;
+            }
+            noButtonState++;
+        });
+    </script>
+</body>
+</html>
